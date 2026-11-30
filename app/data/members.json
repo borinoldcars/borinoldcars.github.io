@@ -259,7 +259,7 @@
    "marque": "Fiat",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "b47b5782224769fcbc990ef851635ad1d4c41a676f84b8f241c50b9e5cc1cfea",
    "depuis": "2026-08-22"
@@ -271,7 +271,7 @@
    "marque": "Peugeot",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "4c2c754b5f0884ca132f84f98ebbc5ff4689cc7bbf5e4c7ed9d0f3b285e14764",
    "depuis": "2026-08-22"
@@ -283,7 +283,7 @@
    "marque": "Peugeot",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "e92e556313f6134248615b6f4777f8a0974b3bf5dce4989aee2cb44f0e4ac0cd",
    "depuis": "2026-08-22"
@@ -295,7 +295,7 @@
    "marque": "Jaguar",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "d67550823a99b320cdcb30a31d82a9b04bff2054b53995001d5ddaf30fbc3382",
    "depuis": "2026-09-06"
@@ -307,7 +307,7 @@
    "marque": "Porsche",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "207b23faab56a2f375460d3fcbbe47e67fda9ee4219cb696c6f77c0726d4fbf6",
    "depuis": "2026-10-03"
@@ -319,7 +319,7 @@
    "marque": "Fiat",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "7bc3cf8efe8d32acb058b12c1c5a15548b90a0f056eeebd41829829a9ad72311",
    "depuis": ""
@@ -331,7 +331,7 @@
    "marque": "Fiat",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "11399f7f8a844d0c024f71a034a0a06bd923cbd27aff6ededb5c1d8519a04084",
    "depuis": ""
@@ -362,30 +362,6 @@
   },
   {
    "slug": "dupont-olivier",
-   "prenom": "Olivier",
-   "nom": "Dupont",
-   "marque": "Fiat",
-   "modele": "",
-   "annee": "",
-   "cotisation": "na",
-   "photo": "",
-   "cle": "",
-   "depuis": ""
-  },
-  {
-   "slug": "dupont-olivier-2",
-   "prenom": "Olivier",
-   "nom": "Dupont",
-   "marque": "Fiat",
-   "modele": "",
-   "annee": "",
-   "cotisation": "na",
-   "photo": "",
-   "cle": "",
-   "depuis": ""
-  },
-  {
-   "slug": "dupont-olivier-3",
    "prenom": "Olivier",
    "nom": "Dupont",
    "marque": "Fiat",
@@ -1013,26 +989,6 @@
   {
    "id": "dupont-olivier-fiat",
    "slug": "dupont-olivier",
-   "prenom": "Olivier",
-   "nom": "Dupont",
-   "marque": "Fiat",
-   "modele": "",
-   "annee": "",
-   "photo": ""
-  },
-  {
-   "id": "dupont-olivier-2-fiat",
-   "slug": "dupont-olivier-2",
-   "prenom": "Olivier",
-   "nom": "Dupont",
-   "marque": "Fiat",
-   "modele": "",
-   "annee": "",
-   "photo": ""
-  },
-  {
-   "id": "dupont-olivier-3-fiat",
-   "slug": "dupont-olivier-3",
    "prenom": "Olivier",
    "nom": "Dupont",
    "marque": "Fiat",
