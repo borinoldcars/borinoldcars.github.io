@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "30 nov. 2026 · 40";
+  const APP_VERSION = "30 nov. 2026 · 41";
   const DATA = "app/data/";
   const view = document.getElementById("view");
   const state = { config: null, events: null, members: null, photos: null, shop: null };
@@ -20,7 +20,7 @@
 
   async function load(name) {
     if (state[name]) return state[name];
-    const file = { config: "config", events: "events", members: "members", photos: "photos", shop: "boutique" }[name];
+    const file = { config: "config", events: "events", members: "members", photos: "photos", shop: "boutique", parcours: "parcours" }[name];
     try {
       const r = await fetch(DATA + file + ".json", { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
@@ -230,7 +230,7 @@
 
 
   async function pageEvent(id) {
-    await Promise.all([load("config"), load("photos"), loadVideos()]);
+    await Promise.all([load("config"), load("photos"), load("parcours"), loadVideos()]);
     const ev = ((await load("events")).events || []).find((e) => e.id === id);
     if (!ev) return `<a class="back" href="#/agenda">‹ Agenda</a><div class="card empty">Événement introuvable.</div>`;
     const d = parseDate(ev.date);
@@ -262,7 +262,17 @@
       ${ev.video ? eventVideo(ev) : ""}
       ${albumForEvent(ev) ? `<a class="btn block event-photos" href="#/photos/${encodeURIComponent(albumForEvent(ev).id)}">${ICON.photo.replace("<svg", '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"')} Voir les photos de l'événement</a>` : ""}
       ${ev.image ? `<button class="poster" id="poster" aria-label="Agrandir l'affiche"><img src="${esc(ev.image)}" alt="Affiche : ${esc(ev.titre)}" onerror="this.parentNode.remove()"></button>` : ""}
+      ${routeList((state.parcours || {})[ev.id])}
     `;
+  }
+  // Rues traversées par la sortie (app/data/parcours.json), dans l'ordre, avec les heures de passage.
+  function routeList(p) {
+    if (!p || !(p.rues || []).length) return "";
+    return `<section class="card route">
+      <h2>${esc(p.titre || "Le parcours")}</h2>
+      ${p.texte ? `<p class="small muted">${esc(p.texte)}</p>` : ""}
+      <ol>${p.rues.map((r) => `<li><span>${esc(r[0])}</span>${r[1] ? `<time>${esc(r[1])}</time>` : ""}</li>`).join("")}</ol>
+    </section>`;
   }
   // Vidéo de l'événement : copie MP4 du site si elle existe, sinon le lecteur Google Drive.
   function eventVideo(ev) {

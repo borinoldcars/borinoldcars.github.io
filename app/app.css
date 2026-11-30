@@ -224,6 +224,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brass); out
 .event-cta { min-height: 40px; }
 .poster { display: block; width: 100%; max-width: 420px; margin: 20px auto 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); cursor: zoom-in; box-shadow: var(--shadow); }
 .poster img { width: 100%; height: auto; }
+/* Rues traversées par une sortie (parcours.json). */
+.route { max-width: 640px; margin: 20px auto 0; }
+.route h2 { margin: 0 0 4px; }
+.route ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: rue; }
+.route li { counter-increment: rue; display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.route li::before { content: counter(rue) "."; min-width: 1.8em; text-align: right; color: var(--muted); font-size: .85rem; }
+.route li span { flex: 1; }
+.route li time { font-weight: bold; white-space: nowrap; }
 /* Vidéo d'un événement (Google Drive), lue dans la page. */
 .event-video { position: relative; width: 100%; max-width: 640px; margin: 20px auto 0; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: var(--shadow); }
 .event-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
