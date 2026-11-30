@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "11 oct. 2026 · 38";
+  const APP_VERSION = "30 nov. 2026 · 39";
   const DATA = "app/data/";
   const view = document.getElementById("view");
   const state = { config: null, events: null, members: null, photos: null, shop: null };
@@ -241,6 +241,7 @@
         ${mapLink ? `<a class="btn secondary" href="${mapLink}" target="_blank" rel="noopener">Itinéraire</a>` : ""}
       </div>
       ${inscription}
+      ${ev.video ? `<div class="event-video"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(ev.video)}/preview" title="Vidéo : ${esc(ev.titre)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : ""}
       ${albumForEvent(ev) ? `<a class="btn block event-photos" href="#/photos/${encodeURIComponent(albumForEvent(ev).id)}">${ICON.photo.replace("<svg", '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"')} Voir les photos de l'événement</a>` : ""}
       ${ev.image ? `<button class="poster" id="poster" aria-label="Agrandir l'affiche"><img src="${esc(ev.image)}" alt="Affiche : ${esc(ev.titre)}" onerror="this.parentNode.remove()"></button>` : ""}
     `;

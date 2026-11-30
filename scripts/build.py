@@ -549,7 +549,8 @@ print(f"Garage : {len(vehicules)} véhicules ({len(sheet_cars)} depuis la Fiche 
 # ---- 7) Agenda (optionnel) : onglet Google Sheet publié en CSV ----
 # Colonnes reconnues : Date (JJ/MM/AAAA), Heure, Fin, Titre, Lieu, Description,
 # Prix, Inscription (lien vers un formulaire Tally / Google Forms), Affiche (lien d'image ou Google Drive),
-# Ruban (« rose »), Album (lien d'un dossier Google Drive : l'album photos de la sortie est créé)
+# Ruban (« rose »), Album (lien d'un dossier Google Drive : l'album photos de la sortie est créé),
+# Vidéo (lien d'une vidéo Google Drive partagée : lue sur la page de l'événement)
 EVENTS_CSV_URL = os.environ.get("EVENTS_CSV_URL", "").strip()
 ev = None
 event_albums = []  # colonne « Album » : lien du dossier Google Drive des photos de la sortie
@@ -609,6 +610,9 @@ if ev is not None:
             "inscription": next((u for u in [col(r, "inscription", "formulaire", "lien")] if u.startswith("http")), ""),
             "image": image_url(col(r, "affiche", "image", "photo")),
         })
+        v = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)", col(r, "video"))
+        if v:
+            events[-1]["video"] = v.group(1)
         m = re.search(r"/folders/([\w-]+)|[?&]id=([\w-]+)", col(r, "album", "photos", "dossier photos"))
         if m:
             event_albums.append({"titre": titre, "date": date, "dossier": m.group(1) or m.group(2)})
