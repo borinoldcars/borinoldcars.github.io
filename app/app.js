@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "30 nov. 2026 · 39";
+  const APP_VERSION = "30 nov. 2026 · 40";
   const DATA = "app/data/";
   const view = document.getElementById("view");
   const state = { config: null, events: null, members: null, photos: null, shop: null };
@@ -29,6 +29,24 @@
       state[name] = {};
     }
     return state[name];
+  }
+
+  // Copies MP4 des vidéos Drive, converties par le site (borinoldcars.be/videos/index.json) :
+  // les vidéos d'iPhone ou le lecteur Drive ne se lisent pas toujours dans l'app.
+  const SITE = "https://borinoldcars.be/";
+  async function loadVideos() {
+    if (state.videos) return state.videos;
+    try {
+      const r = await fetch(SITE + "videos/index.json", { cache: "no-cache" });
+      state.videos = r.ok ? await r.json() : {};
+    } catch (e) {
+      state.videos = {};
+    }
+    return state.videos;
+  }
+  function siteVideo(id) {
+    const v = (state.videos || {})[id];
+    return v && v.mp4 ? { mp4: SITE + v.mp4, poster: v.poster ? SITE + v.poster : "" } : null;
   }
 
   function toast(msg) {
@@ -212,7 +230,7 @@
 
 
   async function pageEvent(id) {
-    await Promise.all([load("config"), load("photos")]);
+    await Promise.all([load("config"), load("photos"), loadVideos()]);
     const ev = ((await load("events")).events || []).find((e) => e.id === id);
     if (!ev) return `<a class="back" href="#/agenda">‹ Agenda</a><div class="card empty">Événement introuvable.</div>`;
     const d = parseDate(ev.date);
@@ -241,10 +259,17 @@
         ${mapLink ? `<a class="btn secondary" href="${mapLink}" target="_blank" rel="noopener">Itinéraire</a>` : ""}
       </div>
       ${inscription}
-      ${ev.video ? `<div class="event-video"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(ev.video)}/preview" title="Vidéo : ${esc(ev.titre)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : ""}
+      ${ev.video ? eventVideo(ev) : ""}
       ${albumForEvent(ev) ? `<a class="btn block event-photos" href="#/photos/${encodeURIComponent(albumForEvent(ev).id)}">${ICON.photo.replace("<svg", '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"')} Voir les photos de l'événement</a>` : ""}
       ${ev.image ? `<button class="poster" id="poster" aria-label="Agrandir l'affiche"><img src="${esc(ev.image)}" alt="Affiche : ${esc(ev.titre)}" onerror="this.parentNode.remove()"></button>` : ""}
     `;
+  }
+  // Vidéo de l'événement : copie MP4 du site si elle existe, sinon le lecteur Google Drive.
+  function eventVideo(ev) {
+    const v = siteVideo(ev.video);
+    return v
+      ? `<div class="event-video native"><video src="${esc(v.mp4)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"></video></div>`
+      : `<div class="event-video"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(ev.video)}/preview" title="Vidéo : ${esc(ev.titre)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
   }
   function bindEvent(id) {
     const ev = ((state.events || {}).events || []).find((e) => e.id === id);
@@ -383,9 +408,12 @@
   function albumPhotos(a) {
     const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
     const drive = (a.drive || []).map((id) => ({ thumb: thumb(id, 480), full: thumb(id, 1600) }));
-    const videos = (a.videos || []).map((id) => ({
-      thumb: thumb(id, 480), full: `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`, video: true,
-    }));
+    const videos = (a.videos || []).map((id) => {
+      const v = siteVideo(id);
+      return v
+        ? { thumb: v.poster || thumb(id, 480), full: v.mp4, video: true, mp4: true }
+        : { thumb: thumb(id, 480), full: `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`, video: true };
+    });
     return (a.photos || []).map((u) => ({ thumb: u, full: u })).concat(drive, videos);
   }
   // « 12 photos · 1 vidéo »
@@ -425,6 +453,7 @@
   }
 
   async function pageAlbum(id) {
+    await loadVideos();
     const a = ((await load("photos")).albums || []).find((x) => x.id === id);
     if (!a) return `<a class="back" href="#/photos">‹ Photos</a><div class="card empty">Album introuvable.</div>`;
     const photos = albumPhotos(a);
@@ -448,15 +477,18 @@
   function openLightbox(list, i) {
     const box = document.createElement("div");
     box.className = "lightbox";
-    box.innerHTML = `<img alt=""><iframe allow="autoplay; fullscreen" allowfullscreen hidden></iframe><button class="close" aria-label="Fermer">×</button>${list.length > 1 ? '<button class="prev" aria-label="Précédente">‹</button><button class="next" aria-label="Suivante">›</button>' : ""}`;
-    const img = box.querySelector("img"), frame = box.querySelector("iframe");
+    box.innerHTML = `<img alt=""><iframe allow="autoplay; fullscreen" allowfullscreen hidden></iframe><video controls playsinline hidden></video><button class="close" aria-label="Fermer">×</button>${list.length > 1 ? '<button class="prev" aria-label="Précédente">‹</button><button class="next" aria-label="Suivante">›</button>' : ""}`;
+    const img = box.querySelector("img"), frame = box.querySelector("iframe"), vid = box.querySelector("video");
     // Éléments : liens d'images, ou { full, video } (vidéo Drive dans un lecteur intégré).
     const show = () => {
       const it = typeof list[i] === "string" ? { full: list[i] } : list[i];
       img.hidden = !!it.video;
-      frame.hidden = !it.video;
-      if (it.video) { img.removeAttribute("src"); frame.src = it.full; }
-      else { frame.removeAttribute("src"); img.src = it.full; }
+      frame.hidden = !it.video || !!it.mp4;
+      vid.hidden = !it.mp4;
+      vid.pause();
+      if (it.mp4) { img.removeAttribute("src"); frame.removeAttribute("src"); vid.src = it.full; vid.play().catch(() => {}); }
+      else if (it.video) { img.removeAttribute("src"); vid.removeAttribute("src"); frame.src = it.full; }
+      else { frame.removeAttribute("src"); vid.removeAttribute("src"); img.src = it.full; }
     };
     const move = (d) => { i = (i + d + list.length) % list.length; show(); };
     const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
@@ -464,7 +496,7 @@
     box.addEventListener("click", (e) => {
       if (e.target.classList.contains("prev")) move(-1);
       else if (e.target.classList.contains("next")) move(1);
-      else if (e.target !== img && e.target !== frame) close();
+      else if (e.target !== img && e.target !== frame && e.target !== vid) close();
     });
     let x0 = null;
     box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
