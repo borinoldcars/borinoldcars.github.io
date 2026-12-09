@@ -212,7 +212,7 @@ a{{color:#8a6538}}
 <div class="card">
 <div class="head"><img src="../app/icons/logo.png" alt=""><div><h1>Membre du club</h1><small>Borin'Old Cars</small></div></div>
 <table>{''.join(rows_html)}</table>
-<p><small>Contact club : <a href="mailto:borinoldcars@gmail.com">borinoldcars@gmail.com</a></small></p>
+<p><small>Contact club : <a href="mailto:contact@borinoldcars.be">contact@borinoldcars.be</a></small></p>
 </div>
 </body></html>"""
 
