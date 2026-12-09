@@ -608,7 +608,7 @@
     }
     const me = await resolveMe();
     if (!me) {
-      const mail = esc(cfg.email || "borinoldcars@gmail.com");
+      const mail = esc(cfg.email || "contact@borinoldcars.be");
       return `
         <div class="page-head"><h1>Ma carte de membre</h1></div>
         ${invalid ? '<div class="card" style="margin-bottom:12px"><span class="badge ko">Lien non reconnu</span> <span class="small">Ce lien de carte n\'est pas (ou plus) valide.</span></div>' : ""}
