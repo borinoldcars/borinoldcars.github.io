@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const APP_VERSION = "30 nov. 2026 · 41";
+  const APP_VERSION = "24 déc. 2026 · 42";
   const DATA = "app/data/";
   const view = document.getElementById("view");
   const state = { config: null, events: null, members: null, photos: null, shop: null };
@@ -152,6 +152,7 @@
         <img class="deco-logo" src="app/icons/logo.png" alt="" aria-hidden="true">
         <span class="deco-car" aria-hidden="true"></span>
       </section>
+      ${today() < new Date(2027, 0, 7) ? `<img class="fetes" src="app/fetes/fetes-2026.webp" alt="Borin'Old Cars vous dit merci pour 2026 et en route pour 2027 ! Joyeuses fêtes et une excellente fin d'année.">` : ""}
 
       <section class="section">
         <div class="section-head"><h2>Prochaine sortie</h2><a href="#/agenda">Tout l'agenda</a></div>
