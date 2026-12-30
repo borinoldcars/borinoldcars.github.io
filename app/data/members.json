@@ -371,6 +371,18 @@
    "photo": "",
    "cle": "",
    "depuis": ""
+  },
+  {
+   "slug": "ansseau-jonathan",
+   "prenom": "Jonathan",
+   "nom": "Ansseau",
+   "marque": "VW",
+   "modele": "",
+   "annee": "",
+   "cotisation": "na",
+   "photo": "",
+   "cle": "",
+   "depuis": ""
   }
  ],
  "vehicules": [
@@ -992,6 +1004,16 @@
    "prenom": "Olivier",
    "nom": "Dupont",
    "marque": "Fiat",
+   "modele": "",
+   "annee": "",
+   "photo": ""
+  },
+  {
+   "id": "ansseau-jonathan-volkswagen",
+   "slug": "ansseau-jonathan",
+   "prenom": "Jonathan",
+   "nom": "Ansseau",
+   "marque": "Volkswagen",
    "modele": "",
    "annee": "",
    "photo": ""
