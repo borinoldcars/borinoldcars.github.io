@@ -127,7 +127,7 @@
    "marque": "Opel",
    "modele": "Calibra",
    "annee": "",
-   "cotisation": "non",
+   "cotisation": "oui",
    "photo": "",
    "cle": "b8845cea399ef81d8a664843fa9c46d841b544a27184f56902f22d546c6bd679",
    "depuis": "2025-09-29"
@@ -355,7 +355,7 @@
    "marque": "Ford mustang",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "",
    "depuis": ""
@@ -367,7 +367,7 @@
    "marque": "Fiat",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "",
    "depuis": ""
@@ -379,7 +379,7 @@
    "marque": "VW",
    "modele": "",
    "annee": "",
-   "cotisation": "na",
+   "cotisation": "oui",
    "photo": "",
    "cle": "",
    "depuis": ""
